@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "product": "PRAXIS",
+  "release": "0.1.0",
+  "phase": "first vertical slice / user validation pending",
+  "currentScope": [
+    "nested loops",
+    "dependency validation",
+    "closure and reopening",
+    "typed records",
+    "weekly time planning",
+    "private reflections",
+    "manual context export",
+    "backup/import"
+  ],
+  "verification": {
+    "sourceFetched": true,
+    "modelRegressionTests": {
+      "passed": 8,
+      "runner": "V8 lightweight adapter executing repository test cases; Node CLI not yet run"
+    },
+    "javascriptSyntax": "passed",
+    "browserWalkthrough": "pending",
+    "userAcceptance": "pending"
+  },
+  "nextLoop": {
+    "objective": "Use PRAXIS on a real project",
+    "acceptance": [
+      "Create and close a nested project",
+      "Verify reopening and backup round trip in a real browser",
+      "Record observed usability friction and decide the next bounded improvement"
+    ]
+  },
+  "deferred": [
+    "live iBook and Trade-off Studio integration",
+    "LLM runtime",
+    "proactive background jobs",
+    "self-improvement evaluations",
+    "native packaging",
+    "encrypted private data",
+    "calendar sync"
+  ],
+  "privacy": "Public source only; workspace stays in browser storage unless explicitly exported."
+}
