@@ -1,0 +1,8 @@
+# Never track workspace exports or local secrets
+praxis-*.json
+*.local.json
+.env
+.env.*
+node_modules/
+.DS_Store
+__pycache__/
