@@ -1,44 +1,38 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "product": "PRAXIS",
-  "release": "0.1.0",
-  "phase": "first vertical slice / user validation pending",
-  "currentScope": [
-    "nested loops",
-    "dependency validation",
-    "closure and reopening",
-    "typed records",
-    "weekly time planning",
-    "private reflections",
-    "manual context export",
-    "backup/import"
+  "phase": 1,
+  "phaseName": "Understand and document the system",
+  "implementation": "Visual product explainer only",
+  "storageDirection": "GitHub repositories as persistent library/database layer; not local-first",
+  "currentDeliverables": [
+    "problem statement and north star",
+    "conceptual system architecture",
+    "loop engineering model",
+    "human-AI collaboration model",
+    "module responsibilities",
+    "GitHub data architecture questions",
+    "incremental roadmap",
+    "visual explainer UI"
   ],
+  "notImplemented": [
+    "backend or domain engine",
+    "local database or local-first persistence",
+    "GitHub API integration",
+    "AI runtime or memory",
+    "calendar or time tracking",
+    "personal analytics",
+    "autonomous actions"
+  ],
+  "siblings": {
+    "iBook": "independent; future integration by explicit contract",
+    "iBookLibrary": "independent GitHub library/database pattern reference",
+    "tradeOffStudio": "independent specialized decision engine; subsystem of broader PRAXIS vision"
+  },
+  "phaseGate": "Agree on problem statement, system boundaries, major concepts, and the highest-value workflow to validate before implementation.",
   "verification": {
-    "sourceFetched": true,
-    "modelRegressionTests": {
-      "passed": 8,
-      "runner": "V8 lightweight adapter executing repository test cases; Node CLI not yet run"
-    },
-    "javascriptSyntax": "passed",
-    "browserWalkthrough": "pending",
-    "userAcceptance": "pending"
-  },
-  "nextLoop": {
-    "objective": "Use PRAXIS on a real project",
-    "acceptance": [
-      "Create and close a nested project",
-      "Verify reopening and backup round trip in a real browser",
-      "Record observed usability friction and decide the next bounded improvement"
-    ]
-  },
-  "deferred": [
-    "live iBook and Trade-off Studio integration",
-    "LLM runtime",
-    "proactive background jobs",
-    "self-improvement evaluations",
-    "native packaging",
-    "encrypted private data",
-    "calendar sync"
-  ],
-  "privacy": "Public source only; workspace stays in browser storage unless explicitly exported."
+    "ui": "static visual explainer; no data persistence",
+    "backend": "intentionally not implemented",
+    "githubDataAccess": "intentionally not implemented"
+  }
 }
