@@ -1,0 +1,13 @@
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const M=require("./model.js");
+const seed=()=>{const s=M.sample();return [s,...s.loops.map(l=>l.id)]};
+const evidence=(s,k)=>M.record(s,k,{type:"Evidence",text:"Acceptance reviewed"});
+test("closure requires evidence and prerequisites",()=>{const [s,p,a,b]=seed();assert.throws(()=>M.close(s,a));assert.throws(()=>M.close(evidence(s,b),b));assert.throws(()=>M.close(evidence(s,p),p))});
+test("rejects cyclic dependencies including parent and child closure",()=>{const [s,p,a,b]=seed();assert.throws(()=>M.edit(s,a,{requires:[b]}));assert.throws(()=>M.edit(s,a,{requires:[p]}));assert.throws(()=>M.edit(s,a,{requires:[a]}))});
+test("complete lifecycle and cascading reopening",()=>{let [s,p,a,b]=seed();for(const k of [a,b,p])s=M.close(evidence(s,k),k);assert.ok(s.loops.every(l=>l.status==="closed"));s=M.reopen(s,a,"New evidence");assert.ok(s.loops.every(l=>l.status==="open"));assert.equal(s.events.filter(e=>e.action==="Reopened").length,3)});
+test("adding children invalidates a closed parent",()=>{let [s,p,a,b]=seed();for(const k of [a,b,p])s=M.close(evidence(s,k),k);s=M.addLoop(s,{title:"New work",parent:p});assert.equal(s.loops[0].status,"open")});
+test("invalid edits do not mutate original state",()=>{const [s,p,a,b]=seed();const before=JSON.stringify(s);assert.throws(()=>M.edit(s,a,{requires:[b]}));assert.equal(JSON.stringify(s),before)});
+test("private records and time notes excluded from packet",()=>{let [s,p,a,b]=seed();s=M.record(s,a,{type:"Reflection",text:"secret"});s=M.record(s,a,{type:"Evidence",text:"shareable"});s=M.session(s,a,{date:"2026-12-17",planned:2,actual:1,note:"private note"});const packet=JSON.stringify(M.context(s,p));assert.ok(!packet.includes("secret"));assert.ok(!packet.includes("private note"));assert.ok(packet.includes("shareable"))});
+test("invalid time, unknown references and duplicate IDs rejected",()=>{const [s,p]=seed();assert.throws(()=>M.session(s,p,{date:"2026-02-31",planned:1,actual:0}));assert.throws(()=>M.session(s,p,{date:"2026-12-17",planned:-1,actual:0}));assert.throws(()=>M.edit(s,p,{requires:["unknown"]}));const x=JSON.parse(JSON.stringify(s));x.loops.push(x.loops[0]);assert.throws(()=>M.validate(x))});
+test("export round trip",()=>{const [s]=seed();assert.deepEqual(M.validate(JSON.parse(JSON.stringify(s))),s)});
